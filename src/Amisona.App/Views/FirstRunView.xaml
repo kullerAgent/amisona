@@ -1,0 +1,113 @@
+<!-- The first-run screen (addendum 2.3): the same background and glass, two numbered steps, connected real devices
+     first with the rest folded under "N more devices", and Start sharing as a halo pill that never scrolls away.
+     DataContext: FirstRunViewModel. -->
+<UserControl x:Class="Amisona.App.Views.FirstRunView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:motion="clr-namespace:Amisona.App.Motion">
+    <UserControl.Resources>
+        <!-- A step number: a small accent disc. -->
+        <Style x:Key="StepBadgeStyle" TargetType="Border">
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="Background" Value="{DynamicResource AppAccentSoftBrush}" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="StepNumberStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="StepTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <DataTemplate x:Key="PickTemplate">
+            <CheckBox Style="{StaticResource PickTileStyle}" IsChecked="{Binding IsChecked}" AutomationProperties.Name="{Binding Name}"
+                      AutomationProperties.HelpText="{Binding Detail}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="11.5" Text="{Binding Detail}"
+                               Foreground="{DynamicResource AppTextSecondaryBrush}" />
+                    <TextBlock VerticalAlignment="Center" FontSize="13.5" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                </DockPanel>
+            </CheckBox>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="36,28,36,12" MaxWidth="600" HorizontalAlignment="Left">
+                <TextBlock Text="Play your PC on more than one device" Style="{StaticResource DisplayTextStyle}" />
+                <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyTextStyle}"
+                           Text="Amisona copies what one device plays to every other device you pick, live." />
+
+                <StackPanel Margin="0,26,0,10" Orientation="Horizontal">
+                    <Border Style="{StaticResource StepBadgeStyle}">
+                        <TextBlock Text="1" Style="{StaticResource StepNumberStyle}" />
+                    </Border>
+                    <TextBlock Text="Where does the sound come from?" Style="{StaticResource StepTitleStyle}" AutomationProperties.HeadingLevel="Level2" />
+                </StackPanel>
+                <Border Padding="14,8,10,8" CornerRadius="18" Style="{StaticResource GlassStyle}">
+                    <StackPanel>
+                        <ComboBox x:Name="SourcePicker" Margin="-6,0,0,0" HorizontalAlignment="Left" FontSize="18" FontWeight="SemiBold"
+                                  Background="Transparent" BorderThickness="0" AutomationProperties.Name="Sound from"
+                                  IsTextSearchEnabled="True" TextSearch.TextPath="Name"
+                                  ItemsSource="{Binding SourceChoices}" SelectedItem="{Binding SelectedSource}"
+                                  ItemTemplate="{StaticResource SourceChoiceTemplate}" motion:MotionKit.AnimatesPopup="True">
+                            <ComboBox.GroupStyle>
+                                <GroupStyle HeaderTemplate="{StaticResource DeviceGroupHeaderTemplate}" />
+                            </ComboBox.GroupStyle>
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                    <Setter Property="FontSize" Value="13" />
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
+                        <CheckBox Margin="-10,0,0,0" Style="{StaticResource ToggleSwitchStyle}" Content="Make it the Windows output"
+                                  IsChecked="{Binding MakeWindowsOutput}" motion:MotionKit.IsRevealed="{Binding ShowMakeWindowsOutput}" />
+                    </StackPanel>
+                </Border>
+                <!-- The tip is glass with an accent edge: its ghost button sits on glass, like every other one. -->
+                <Border motion:MotionKit.IsRevealed="{Binding ShowTip}">
+                    <Border Margin="0,8,0,0" Padding="16,10,8,10" CornerRadius="16" Style="{StaticResource GlassStyle}" BorderBrush="{DynamicResource AppAccentBrush}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource GhostButtonStyle}"
+                                    Content="Use it" Command="{Binding UseTipCommand}"
+                                    AutomationProperties.Name="{Binding TipText}" />
+                            <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12.5" Text="{Binding TipText}" />
+                        </DockPanel>
+                    </Border>
+                </Border>
+
+                <StackPanel Margin="0,24,0,10" Orientation="Horizontal">
+                    <Border Style="{StaticResource StepBadgeStyle}">
+                        <TextBlock Text="2" Style="{StaticResource StepNumberStyle}" />
+                    </Border>
+                    <TextBlock Text="Where else should it play?" Style="{StaticResource StepTitleStyle}" AutomationProperties.HeadingLevel="Level2" />
+                </StackPanel>
+                <ItemsControl Focusable="False" ItemsSource="{Binding Picks.Shown}" ItemTemplate="{StaticResource PickTemplate}" />
+                <ToggleButton Style="{StaticResource MoreButtonStyle}" Content="{Binding Picks.MoreText}" IsChecked="{Binding Picks.IsOpen}"
+                              Visibility="{Binding Picks.HasFolded, Converter={StaticResource Visible}}" />
+                <ItemsControl Margin="0,6,0,0" Focusable="False" ItemsSource="{Binding Picks.Folded}" ItemTemplate="{StaticResource PickTemplate}"
+                              motion:MotionKit.IsRevealed="{Binding Picks.IsOpen}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Start sharing: where the main window's main action is, centred, never scrolled away. -->
+        <StackPanel Grid.Row="1" Margin="0,8,0,26" HorizontalAlignment="Center">
+            <Button Style="{StaticResource HaloPillStyle}" Content="Start sharing" Command="{Binding StartCommand}" HorizontalAlignment="Center" />
+            <TextBlock Margin="0,12,0,0" HorizontalAlignment="Center" Style="{StaticResource BodyTextStyle}"
+                       Text="Tick at least one device to play on." Visibility="{Binding HasTicked, Converter={StaticResource Hidden}}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks commits that add personal data; see scripts/privacy-scan.ps1.
+# Enabled per clone with: git config core.hooksPath .githooks
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(git rev-parse --show-toplevel)/scripts/privacy-scan.ps1"

@@ -1,0 +1,194 @@
+AMISONA 0.9.0-beta
+START HERE
+
+Amisona plays your PC's sound on several headphones and speakers at once.
+It is free and open source: it costs nothing, and anyone can read its code.
+It is for Windows 11.
+
+This is a beta. That means it is a test version, and some things are not
+tested yet. The list is in README.md, under "Known problems".
+
+
+------------------------------------------------------------
+1. INSTALL
+------------------------------------------------------------
+
+Do not start Amisona from inside the zip file. Extract the files first:
+
+  1. Close this file.
+  2. Right-click the zip file (Amisona-0.9.0-beta-win-x64.zip) and choose
+     "Extract All...".
+  3. Click "Browse...", pick a place that you will not empty later (for
+     example Documents) and click "Select Folder". Then click "Extract".
+     Windows puts a new folder called Amisona there.
+  4. Open the Amisona folder and double-click Amisona.
+     (Windows may show its name as Amisona.exe.)
+
+If you already extracted the files, start at step 4.
+
+Amisona has no installer. It runs from its folder. It keeps a few small files
+in other places. Part 6 says where.
+
+If you move the Amisona folder later, open Amisona once from its new place.
+"Start with Windows" then follows it.
+
+
+------------------------------------------------------------
+2. IF WINDOWS SHOWS A WARNING
+------------------------------------------------------------
+
+The first time, Windows may show a blue window that says
+"Windows protected your PC". The part of Windows that shows it is called
+SmartScreen.
+
+Why: Amisona is not "signed". Signing is a paid certificate that tells Windows
+who made an app. Amisona is a free project and has none, so Windows does not
+know it. The warning does not mean that Windows found something bad. It also
+does not mean that the app is safe.
+
+Use only a zip file from the project's official Releases page:
+
+  https://github.com/kullerAgent/amisona/releases
+
+You decide:
+
+  - If you do not want to continue, click "Don't run".
+  - If you choose to continue, click "More info", then "Run anyway".
+
+Never turn off SmartScreen or your antivirus to run Amisona.
+
+OPTIONAL: CHECK YOUR ZIP FILE FIRST
+
+This check shows that your zip file is the one that was published on the
+Releases page.
+
+  1. Open the folder that holds the zip file (usually Downloads).
+  2. Right-click an empty place in the folder and choose "Open in Terminal".
+  3. Type this line and press Enter:
+
+       Get-FileHash Amisona-0.9.0-beta-win-x64.zip
+
+  4. Windows shows a long code under "Hash". This is the file's SHA-256 hash.
+     It works like a fingerprint: if anything in the file changes, the code
+     changes too.
+  5. Compare it with the SHA-256 code in the release notes on the Releases
+     page. Capital and small letters do not matter.
+
+If the two codes are the same, you have the file that was published there.
+This does not prove that the file is safe. If the codes are different, delete
+the zip file and do not open Amisona.
+
+
+------------------------------------------------------------
+3. FIRST USE
+------------------------------------------------------------
+
+Before you start: connect your headphones and speakers to the PC in Windows,
+as you always do. For Bluetooth devices, "Settings > Bluetooth & devices"
+must say "Connected" for each one.
+
+  1. Open Amisona. The first time, it shows the page
+     "Play your PC on more than one device".
+  2. Under "Where does the sound come from?" choose the device where you hear
+     the PC right now. It is usually chosen for you already.
+  3. Under "Where else should it play?" tick every other device that should
+     play too. Do not tick an entry marked "Hands-free": it is for phone
+     calls.
+  4. Press "Start sharing".
+  5. Play something, for example music or a video.
+
+A new device starts at volume 100, which is full volume. Check the number in
+its row before you put headphones on.
+
+If it works:
+  - You hear the sound on the first device and on every device you ticked.
+  - At the top right, Amisona says "Sharing to 1 of 1" if you ticked one
+    device, or "Sharing to 2 of 2" if you ticked two.
+  - Each device you ticked has a row that says "Playing".
+
+Volume: every device you ticked has its own row. Drag left or right across
+the row. The number on the right goes from 0 to 100.
+
+Delay: click a device's row to open it, then move the "Delay" slider. Delay
+makes that device play later. It can only make sound later, never earlier.
+The device the sound comes from always plays first, and it has no Delay
+slider. README.md, "The sound is out of sync", says what you can do.
+
+Test sound: in the open row, press "Test sound". Only that device plays two
+short beeps.
+
+
+------------------------------------------------------------
+4. FIND IT NEAR THE CLOCK, AND QUIT
+------------------------------------------------------------
+
+Amisona keeps running when you close its window. Its icon (two circles) is
+near the clock, at the right end of the taskbar. If you do not see it, click
+the small arrow (^) there.
+
+  - Click the icon to open the window.
+  - Right-click the icon for a small menu.
+  - In the menu, "Start with Windows" makes Amisona start by itself when you
+    sign in to Windows. A tick means it is on.
+  - In the menu, "Quit" closes Amisona completely.
+
+
+------------------------------------------------------------
+5. UPDATE
+------------------------------------------------------------
+
+  1. Open https://github.com/kullerAgent/amisona/releases
+     Under "Assets", click the file whose name starts with "Amisona-" and
+     ends with ".zip". Do not click "Source code".
+  2. Quit Amisona (see part 4).
+  3. Delete the old Amisona folder. Your settings are kept in another place,
+     so they stay.
+  4. Extract the new zip file to the same place as the first time
+     (see part 1).
+  5. Open Amisona again.
+
+
+------------------------------------------------------------
+6. REMOVE
+------------------------------------------------------------
+
+  1. Turn off "Start with Windows" first: right-click the Amisona icon near
+     the clock. If "Start with Windows" has a tick, click it to remove the
+     tick.
+  2. Right-click the icon again and choose "Quit".
+  3. Delete the Amisona folder. It holds everything from the zip file:
+
+       Amisona.exe
+       START-HERE.txt
+       README.md
+       LICENSE.txt
+       THIRD-PARTY-NOTICES.txt
+       DOTNET-THIRD-PARTY-NOTICES.txt
+
+  4. If you like, also delete the files Amisona kept in other places:
+
+       Open this place      Then delete this folder   What it is
+       %AppData%            Amisona                   its settings
+       %LocalAppData%       Amisona                   its log files (7 days)
+       %TEMP%\.net          Amisona                   unpacked parts of the app
+
+     To open a place: press the Windows key + R, type the text exactly as it
+     is written here (with the % signs), and press Enter. If there is no
+     "Amisona" folder there, there is nothing to delete.
+
+  5. You can delete the zip file too.
+
+
+------------------------------------------------------------
+MORE HELP
+------------------------------------------------------------
+
+README.md (in this folder) has more: common problems, known problems, and how
+to report a bug. You can open it with Notepad. It is easier to read on the
+project page:
+
+  https://github.com/kullerAgent/amisona
+
+Licence: MIT. See LICENSE.txt. Amisona contains software from other projects;
+their licences are in THIRD-PARTY-NOTICES.txt and
+DOTNET-THIRD-PARTY-NOTICES.txt.

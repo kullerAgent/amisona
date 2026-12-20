@@ -1,0 +1,92 @@
+<!-- The source card (addendum 2.1, "Sound from"): the device in large type with its dropdown, whether Windows plays
+     into it, its level over the last seconds, and the halo button that starts and stops sharing. The bus leaves from
+     the port on its bottom-left edge. DataContext: SourceCardViewModel; the halo button uses the window's. -->
+<UserControl x:Class="Amisona.App.Views.SourceCardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Amisona.App.Controls"
+             xmlns:motion="clr-namespace:Amisona.App.Motion">
+    <Grid>
+        <Border Padding="18,12,14,14" Style="{StaticResource GlassStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Column="0" MaxWidth="300" VerticalAlignment="Center">
+                    <TextBlock Text="Sound from" Style="{StaticResource LabelTextStyle}" />
+                    <!-- A pick is sent once it is final (the list closes, Enter, or focus moves on), not on every arrow key. -->
+                    <ComboBox x:Name="SourcePicker" Margin="-10,2,0,2" HorizontalAlignment="Left" FontSize="21" FontWeight="SemiBold"
+                              Background="Transparent" BorderThickness="0" AutomationProperties.Name="Sound from"
+                              ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" ItemTemplate="{StaticResource SourceChoiceTemplate}"
+                              IsTextSearchEnabled="True" TextSearch.TextPath="Name" motion:MotionKit.AnimatesPopup="True"
+                              DropDownClosed="Source_DropDownClosed" PreviewKeyDown="Source_PreviewKeyDown"
+                              IsKeyboardFocusWithinChanged="Source_IsKeyboardFocusWithinChanged">
+                        <ComboBox.GroupStyle>
+                            <GroupStyle HeaderTemplate="{StaticResource DeviceGroupHeaderTemplate}" />
+                        </ComboBox.GroupStyle>
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                <Setter Property="FontSize" Value="13" />
+                                <Setter Property="FontWeight" Value="Normal" />
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsWindowsOutput, Converter={StaticResource Visible}}">
+                        <Ellipse Width="6" Height="6" Margin="1,0,7,0" VerticalAlignment="Center" Fill="{DynamicResource AppAccentBrush}" />
+                        <TextBlock Text="Your Windows output" Style="{StaticResource DetailTextStyle}" />
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding ShowMakeWindowsOutput, Converter={StaticResource Visible}}">
+                        <TextBlock Text="Windows isn't playing into this device" Style="{StaticResource DetailTextStyle}" />
+                        <Button Margin="-10,2,0,0" HorizontalAlignment="Left" Style="{StaticResource GhostButtonStyle}"
+                                Content="Make it the Windows output" Command="{Binding MakeWindowsOutputCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Decorative: what it shows is said in words below when it matters. -->
+                <controls:LevelHistory Grid.Column="1" Height="44" Margin="22,0,22,0" VerticalAlignment="Center"
+                                       Level="{Binding Level}" IsLive="{Binding IsFlowing}"
+                                       LitBrush="{DynamicResource AppSignalBrush}" IdleBrush="{DynamicResource AppIdleBrush}" />
+
+                <Button x:Name="HaloButton" Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource HaloButtonStyle}"
+                        Tag="{Binding DataContext.Sharing, RelativeSource={RelativeSource AncestorType=Window}}"
+                        Command="{Binding DataContext.ToggleSharingCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                        AutomationProperties.Name="{Binding DataContext.TraySharingText, RelativeSource={RelativeSource AncestorType=Window}}"
+                        ToolTip="{Binding DataContext.TraySharingText, RelativeSource={RelativeSource AncestorType=Window}}" />
+
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="3">
+                    <TextBlock Margin="0,8,0,0" Style="{StaticResource DetailTextStyle}"
+                               Text="Nothing is playing. Some earbuds pause the music when you take them out."
+                               Visibility="{Binding NothingPlaying, Converter={StaticResource Visible}}" />
+                    <TextBlock Margin="0,8,0,0" Text="{Binding StatusText}" Style="{StaticResource DetailTextStyle}"
+                               Foreground="{DynamicResource AppCautionTextBrush}"
+                               Visibility="{Binding StatusText, Converter={StaticResource NotEmpty}}" />
+                    <TextBlock Margin="0,8,0,0" Text="{Binding LossesText}" Style="{StaticResource DetailTextStyle}"
+                               Visibility="{Binding LossesText, Converter={StaticResource NotEmpty}}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- The port the bus leaves from: filled while sound flows. -->
+        <Ellipse x:Name="PortDot" Width="12" Height="12" Margin="10,0,0,-6" HorizontalAlignment="Left" VerticalAlignment="Bottom" StrokeThickness="1.5">
+            <Ellipse.Style>
+                <Style TargetType="Ellipse">
+                    <Setter Property="Fill" Value="{DynamicResource AppBaseBrush}" />
+                    <Setter Property="Stroke" Value="{DynamicResource AppTextSecondaryBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsFlowing}" Value="True">
+                            <Setter Property="Fill" Value="{DynamicResource AppSignalBrush}" />
+                            <Setter Property="Stroke" Value="{DynamicResource AppSignalBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Ellipse.Style>
+        </Ellipse>
+    </Grid>
+</UserControl>

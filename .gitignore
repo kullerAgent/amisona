@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+*.zip
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local tooling and scratch
+.superpowers/
+.claude/settings.local.json
+.claude/worktrees/
+
+# Runtime data that may hold personal device names (never commit)
+settings.json
+settings.bad.json
+logs/
+*.log
+
+# Secrets (none are expected, but never commit these)
+.env
+.env.*
+*.pfx
+*.snk

@@ -1,0 +1,6 @@
+# Git hooks run under sh, which needs Unix line endings on every platform.
+.githooks/* text eol=lf
+
+# The text files that go into the zip get Windows line endings wherever the zip is built, so any Windows editor shows
+# them properly.
+*.txt text eol=crlf

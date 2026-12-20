@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in Amisona does not work as it should.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. Short answers are fine.
+
+        **Protect your privacy.** Everything you post here is public. Before you post a log file or a picture, remove:
+
+        - your name and your Windows user name;
+        - device names (Bluetooth devices are often named after their owner, for example "Sam's headphones");
+        - device IDs;
+        - folder paths that contain your user name (most paths inside your own user folder do).
+
+        You can write "Headphones A", "Earbuds B" and "Speaker C" instead of the real names.
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      description: "To find it: press the Windows key + R, type `winver` and press Enter."
+      placeholder: "Windows 11, version 25H2"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Amisona version
+      description: "It is in the name of the zip file you downloaded, for example Amisona-0.9.0-beta-win-x64.zip."
+      placeholder: "0.9.0-beta"
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Your devices and how they connect
+      description: "For each device, say what it is and how it is connected: Bluetooth, USB, a cable or HDMI. Say which one the sound comes from. Do not use the real device names."
+      placeholder: |
+        Sound from: speakers on a cable
+        Headphones A: Bluetooth
+        Speaker C: Bluetooth
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps that cause the problem
+      description: What did you do, one step at a time?
+      placeholder: |
+        1. I started sharing to Headphones A and Speaker C.
+        2. I switched Speaker C off and on again.
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened?
+      description: If Amisona showed a message, please copy its words.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines (optional)
+      description: "Amisona keeps log files for 7 days. To open the folder: press the Windows key + R, type `%LocalAppData%\\Amisona\\logs` and press Enter. Copy only the lines from the time of the problem. Log lines contain your device names: replace them before you post."
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed names, device names, device IDs and folder paths with my user name from the text, logs and pictures in this report.
+          required: true

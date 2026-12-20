@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with installing or using Amisona
+    url: https://github.com/kullerAgent/amisona#readme
+    about: The README has the install steps, the first-use steps and answers to common problems.
